@@ -1,7 +1,8 @@
 "use client";
 
 import { type PolicyData, ratio, rupiah } from "../../lib/visual-polis/riplay";
-import { talkingPoints } from "../../lib/visual-polis/talkingPoints";
+import { useState } from "react";
+import { type Point, talkingPoints } from "../../lib/visual-polis/talkingPoints";
 import CashValueChart from "./CashValueChart";
 import s from "../../app/admin/visual-polis/vp.module.css";
 
@@ -16,6 +17,7 @@ export default function PolicyView({ data: d, displayName }: { data: PolicyData;
   const span = Math.max(E - A, 1);
   const pos = (a: number) => Math.max(0, Math.min(100, ((a - A) / span) * 100));
   const { plus, minus } = talkingPoints(d);
+  const [detailed, setDetailed] = useState(false);
 
   const marks = [A, A + P, d.accidentAge, E].filter((v): v is number => !!v);
   const kpis: [string, string, boolean?][] = [
@@ -131,7 +133,21 @@ export default function PolicyView({ data: d, displayName }: { data: PolicyData;
 
       <section className={`${s.band} ${s.talk}`}>
         <div className={s.wrap}>
-        <h2>Bahan obrolan dengan <em>nasabah</em></h2>
+        <div className={s.talkHead}>
+          <h2>Bahan obrolan dengan <em>nasabah</em></h2>
+          <div className={s.seg} role="group" aria-label="Tingkat detail">
+            <button type="button" aria-pressed={!detailed} onClick={() => setDetailed(false)}>Ringkas</button>
+            <button type="button" aria-pressed={detailed} onClick={() => setDetailed(true)}>Detail</button>
+          </div>
+        </div>
+        {detailed ? (
+          <div className={s.detailList}>
+            <h3 className={s.plus}>Poin plus</h3>
+            {plus.map((p, i) => <DetailCard key={p.title} n={i + 1} point={p} tone="plus" />)}
+            <h3 className={s.minus}>Perlu diketahui, dan sisi baiknya</h3>
+            {minus.map((p, i) => <DetailCard key={p.title} n={i + 1} point={p} tone="minus" />)}
+          </div>
+        ) : (
         <div className={s.two}>
           <div>
             <h3 className={s.plus}>Poin plus</h3>
@@ -150,6 +166,7 @@ export default function PolicyView({ data: d, displayName }: { data: PolicyData;
             </ul>
           </div>
         </div>
+        )}
         <p className={`${s.note} ${s.disclaimer}`}>
           Ringkasan ini alat bantu penjelasan, bukan polis. Ketentuan lengkap mengikuti RIPLAY dan polis yang terbit. Poin
           &quot;perlu diketahui&quot; tetap wajib disampaikan dengan jelas kepada nasabah.
@@ -157,5 +174,37 @@ export default function PolicyView({ data: d, displayName }: { data: PolicyData;
         </div>
       </section>
     </main>
+  );
+}
+
+function DetailCard({ n, point, tone }: { n: number; point: Point; tone: "plus" | "minus" }) {
+  const m = point.more;
+  return (
+    <article className={`${s.dcard} ${tone === "plus" ? s.dplus : s.dminus}`}>
+      <header className={s.dhead}>
+        <span className={s.dnum}>{n}</span>
+        <div>
+          <b>{point.title}</b>
+          <p>{point.detail}</p>
+        </div>
+      </header>
+      <div className={s.dbody}>
+        <div>
+          <h4>Penjelasan</h4>
+          <p>{m.explain}</p>
+        </div>
+        {m.facts.length ? (
+          <div>
+            <h4>Angka dan ketentuan dari RIPLAY</h4>
+            <ul>{m.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+          </div>
+        ) : null}
+        <div className={s.script}>
+          <h4>Contoh kalimat ke nasabah</h4>
+          <p>{m.script}</p>
+        </div>
+        <p className={s.source}>Rujukan: {m.source}</p>
+      </div>
+    </article>
   );
 }

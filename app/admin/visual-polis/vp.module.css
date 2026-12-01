@@ -147,3 +147,31 @@
 .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
 .ghost { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
 .ghost:hover { border-color: var(--ink); }
+
+/* Poin obrolan: tombol Ringkas / Detail */
+.talkHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; }
+.talkHead h2 { margin-bottom: 0; }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+.seg button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--mut); font-weight: 600; font-size: 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Versi detail */
+.detailList { display: flex; flex-direction: column; gap: 14px; }
+.detailList h3 { margin-top: 10px; }
+.dcard { border: 1px solid var(--line); border-radius: 22px; background: var(--paper); overflow: hidden; }
+.dhead { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; }
+.dplus .dhead { background: var(--teal-soft); }
+.dminus .dhead { background: var(--accent-soft); }
+.dnum { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--paper); }
+.dplus .dnum { color: var(--teal); }
+.dminus .dnum { color: var(--accent-ink); }
+.dhead b { display: block; font-size: 17px; font-weight: 700; }
+.dhead p { color: var(--mut); font-size: 15px; }
+.dbody { padding: 18px 20px 20px; display: grid; gap: 16px; }
+.dbody h4 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--mut2); }
+.dbody ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.dbody li::marker { color: var(--accent); }
+.script { background: var(--bg); border-radius: 16px; padding: 14px 16px; }
+.script p { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.5; }
+.source { font-size: 13px; color: var(--mut2); }
+@media print { .seg { display: none; } .dcard { break-inside: avoid; } }

@@ -20,6 +20,14 @@ export type PolicyData = {
   waitDays: number | null;
   maturity: number;
   cashValues: CashValueRow[];
+  /** Detail tambahan dari bagian Informasi Tambahan RIPLAY (null jika tidak ditemukan). */
+  freeLookDays: number | null;
+  claimSubmitDays: number | null;
+  claimPayDays: number | null;
+  contestYears: number | null;
+  reinstateMonths: number | null;
+  annualModalFactor: number | null;
+  payOptions: string | null;
 };
 
 /** "32.670.000" -> 32670000 */
@@ -98,6 +106,13 @@ export function parseRiplay(lines: string[]): PolicyData {
     waitDays: n(/Masa Tunggu (\d+) hari/i),
     maturity: maturityRaw ? toNumber(maturityRaw) * 1000 : sumAssured,
     cashValues,
+    freeLookDays: n(/mempelajari Polis selama (\d+)/i),
+    claimSubmitDays: n(/paling lama (\d+)\s*\([a-z ]+\)\s*hari terhitung/i),
+    claimPayDays: n(/paling lambat (\d+)\s*\([a-z ]+\)\s*hari kalender sejak pengajuan klaim/i),
+    contestYears: n(/Dalam jangka waktu (\d+)\s*\([a-z]+\)\s*tahun sejak Tanggal Mulai/i),
+    reinstateMonths: n(/dalam kurun waktu (\d+)\s*\([a-z ]+\)\s*bulan/i),
+    annualModalFactor: n(/Premi Bulanan\s+Tahunan\s+(\d+(?:,\d+)?)/i),
+    payOptions: m(/Masa Pembayaran Premi ([\d, ]+(?:atau \d+)?) tahun/i),
   };
 }
 
@@ -132,6 +147,13 @@ export const SAMPLE: PolicyData = {
   conditions: 61,
   waitDays: 90,
   maturity: 500_000_000,
+  freeLookDays: 14,
+  claimSubmitDays: 180,
+  claimPayDays: 30,
+  contestYears: 2,
+  reinstateMonths: 24,
+  annualModalFactor: 11,
+  payOptions: "5, 10, atau 15",
   cashValues: (
     [
       [1, 45, 6807], [2, 46, 14327], [3, 47, 22560], [4, 48, 31648], [5, 49, 42055],
