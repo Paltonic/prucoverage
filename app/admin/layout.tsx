@@ -1,0 +1,13 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+
+export const metadata: Metadata = {
+  title: 'Admin — PruCoverage',
+  robots: { index: false, follow: false, nocache: true },
+};
+
+export const dynamic = 'force-dynamic';
+
+export default function AdminLayout({ children }: { children: ReactNode }) {
+  return children;
+}

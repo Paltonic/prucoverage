@@ -7,6 +7,7 @@ Kolaborasi dua situs agen: **LivProtektact** (perasa, pelengkap hidup) dan **Lik
 | `/` | PruCoverage: pintu masuk + kuis "hati atau pikiran?" | Netral (Fraunces + Manrope) |
 | `/livprotektact` | Situs agen LivProtektact | Brand Guideline LivProtektact 2026 (Fredoka + Poppins, Indigo/Lavender/Blush) |
 | `/liko-beready` | Situs agen Liko.beready | Brand Guideline @liko.beready (DM Serif Display + Plus Jakarta Sans + Caveat, Navy/Toska/Gold) |
+| `/admin/visual-polis` | **Admin (pakai password)**: upload PDF RIPLAY → visual ringkasan polis | Netral PruCoverage |
 
 ## Menjalankan
 
@@ -19,6 +20,25 @@ npm run build && npm start
 Deploy ke Netlify atau Vercel langsung dari repo (Netlify otomatis memakai plugin Next.js).
 
 **Saat mengganti isi repo lama:** hapus dulu semua file lama (terutama `*.js`, `jsconfig.json`, `next.config.mjs`, `package-lock.json`) lalu upload isi zip ini.
+
+## Halaman admin: Visual Polis
+
+`/admin/visual-polis` mengubah PDF RIPLAY versi personal PRUCritical Benefit 88 menjadi visual ringkasan polis (lini waktu, kartu manfaat, grafik nilai tunai, poin obrolan). PDF dibaca di browser (pdf.js) dan **tidak diunggah ke server**.
+
+Halaman ini dikunci password. Atur di **Netlify → Site configuration → Environment variables**:
+
+| Variabel | Wajib | Isi |
+|---|---|---|
+| `ADMIN_PASSWORD` | Ya | Password untuk masuk admin (gunakan yang panjang) |
+| `ADMIN_SECRET` | Disarankan | String acak panjang untuk menandatangani sesi (mis. hasil `openssl rand -hex 32`) |
+
+Setelah mengisi variabel, lakukan **Deploy → Trigger deploy** agar terbaca. Untuk lokal, buat `.env.local` berisi kedua variabel itu.
+
+- Masuk: `/admin/login` (otomatis diarahkan ke sini jika belum login). Sesi berlaku 8 jam.
+- Keluar: tombol "Keluar" di header admin.
+- Mengganti `ADMIN_PASSWORD` atau `ADMIN_SECRET` langsung mengeluarkan semua sesi yang sedang aktif.
+- Halaman admin tidak muncul di menu publik dan diberi `noindex` agar tidak masuk Google.
+- File terkait: `middleware.ts`, `lib/admin-auth.ts`, `app/admin/`, `app/api/admin/`, `components/visual-polis/`, `lib/visual-polis/`, `scripts/copy-pdf-worker.mjs` (menyalin worker pdf.js ke `public/` saat `npm install`).
 
 ## Tampilan HP (Android)
 

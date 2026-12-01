@@ -1,0 +1,17 @@
+.page{min-height:100vh;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left));background:#f7f6f2;color:#14282b;font:16px/1.65 var(--f-manrope),system-ui,sans-serif}
+.card{width:100%;max-width:440px;background:#fff;border:1px solid #e6e2d9;border-radius:28px;padding:clamp(28px,5vw,44px);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#14282b;text-decoration:none;font-family:var(--f-fraunces),Georgia,serif;font-size:22px;margin-bottom:8px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;color:#5a6b6d;font-weight:500}
+.eyebrow span{width:28px;height:1px;background:#b8573f;flex:none}
+.h1{margin:0;font-family:var(--f-fraunces),Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.1}
+.h1 em{color:#b8573f}
+.lead{margin:0;color:#4b5d60}
+.form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.label{font-size:14px;font-weight:600}
+.input{min-height:50px;padding:12px 16px;border:1px solid #d8d3c8;border-radius:14px;background:#fff;color:#14282b;font-size:16px}
+.input:focus-visible,.btn:focus-visible,.brand:focus-visible,.back:focus-visible{outline:2px solid #b8573f;outline-offset:3px}
+.input[aria-invalid]{border-color:#b8573f}
+.err{margin:0;color:#b8573f;font-size:14px;font-weight:500}
+.btn{margin-top:6px;min-height:52px;border:0;border-radius:999px;background:#14282b;color:#f7f6f2;font-weight:700;font-size:16px;cursor:pointer}
+.btn:hover{background:#1f3a3e}
+.back{align-self:flex-start;color:#4b5d60;font-size:14px;margin-top:4px}
